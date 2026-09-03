@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvManage | Inventory Management</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">📦</div><div><b>InvManage</b><small>Inventory System</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">📊 <span>Dashboard</span></button>
+    <button class="nav" data-page="products">📦 <span>Products</span></button>
+    <button class="nav" data-page="inventory">📋 <span>Inventory</span></button>
+    <button class="nav" data-page="add">➕ <span>Add Product</span></button>
+  </nav>
+  <button id="themeBtn" class="nav theme">🌙 <span>Dark Mode</span></button>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p>Manage your inventory efficiently</p></div>
+  <div class="user"><div class="avatar">A</div><div><b>Admin</b><small>Administrator</small></div></div>
+</header>
+
+<section id="dashboardPage" class="page active">
+  <div class="stats">
+    <div class="stat"><div class="icon blue">📦</div><div><span>Total Products</span><strong id="totalProducts">0</strong></div></div>
+    <div class="stat"><div class="icon green">📊</div><div><span>Total Stock</span><strong id="totalStock">0</strong></div></div>
+    <div class="stat"><div class="icon orange">⚠️</div><div><span>Low Stock</span><strong id="lowStock">0</strong></div></div>
+    <div class="stat"><div class="icon purple">💰</div><div><span>Inventory Value</span><strong id="inventoryValue">₹0</strong></div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h2>Recent Products</h2><p>Your latest inventory items</p></div><button class="primary" onclick="go('add')">+ Add Product</button></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Product</th><th>Category</th><th>Quantity</th><th>Price</th><th>Status</th></tr></thead><tbody id="dashboardTable"></tbody></table></div>
+  </div>
+</section>
+
+<section id="productsPage" class="page">
+  <div class="card">
+    <div class="card-head"><div><h2>Products</h2><p>Manage all products</p></div><button class="primary" onclick="go('add')">+ Add Product</button></div>
+    <div class="toolbar"><input id="search" class="search" placeholder="🔍 Search by ID, name, category or supplier"><select id="category"><option value="">All Categories</option><option>Electronics</option><option>Accessories</option><option>Office</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Product</th><th>Category</th><th>Qty</th><th>Price</th><th>Supplier</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+  </div>
+</section>
+
+<section id="inventoryPage" class="page">
+  <div class="card">
+    <div class="card-head"><div><h2>Inventory Status</h2><p>Monitor and adjust stock</p></div></div>
+    <div class="inventory-summary">
+      <div>🟢 <b>In Stock</b><span id="inStockCount">0 products</span></div>
+      <div>🟠 <b>Low Stock</b><span id="lowStockCount">0 products</span></div>
+      <div>🔴 <b>Out of Stock</b><span id="outStockCount">0 products</span></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Quantity</th><th>Status</th><th>Stock Control</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+  </div>
+</section>
+
+<section id="addPage" class="page">
+  <div class="form-card">
+    <h2>Add New Product</h2><p class="muted">Enter product information below.</p>
+    <form id="addForm">
+      <div class="form-grid">
+        <label>Product ID<input name="product_code" placeholder="e.g. P005" required></label>
+        <label>Product Name<input name="name" placeholder="Enter product name" required></label>
+        <label>Category<select name="category" required><option value="">Select category</option><option>Electronics</option><option>Accessories</option><option>Office</option></select></label>
+        <label>Quantity<input name="quantity" type="number" min="0" required></label>
+        <label>Price (₹)<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Supplier<input name="supplier" placeholder="Supplier name" required></label>
+      </div>
+      <div class="form-actions"><button type="reset" class="secondary">Clear</button><button class="primary">Add Product</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Edit Product</h2><button onclick="closeModal()">×</button></div>
+    <form id="editForm">
+      <input type="hidden" name="id">
+      <label>Product ID<input name="product_code" required></label>
+      <label>Product Name<input name="name" required></label>
+      <label>Category<select name="category" required><option>Electronics</option><option>Accessories</option><option>Office</option></select></label>
+      <label>Quantity<input name="quantity" type="number" min="0" required></label>
+      <label>Price (₹)<input name="price" type="number" min="0" step="0.01" required></label>
+      <label>Supplier<input name="supplier" required></label>
+      <button class="primary full">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
