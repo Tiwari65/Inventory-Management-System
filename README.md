@@ -89,6 +89,9 @@ Modifying stock quantities.
 
 Fetching dashboard statistics.
 
+## Conclusion
+
+The Inventory Management System demonstrates how modern web technologies can be combined to create a simple, practical, and efficient inventory solution. It provides an organized approach to product management, stock monitoring, and inventory tracking while offering a foundation for future improvements.
 SQLite stores and retrieves product and inventory information.
 
 Updated information is displayed on the dashboard.
