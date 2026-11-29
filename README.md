@@ -53,6 +53,6 @@ python app.py
 ### 4. Open the application
 
 Go to:
-http://127.0.0.1:5000
+[http://127.0.0.1:5000](https://inventory-management-system-r6o8.onrender.com/)
 
 The database file `inventory.db` is created automatically.
