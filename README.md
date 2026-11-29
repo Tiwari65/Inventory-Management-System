@@ -56,3 +56,9 @@ Go to:
 https://inventory-management-system-r6o8.onrender.com/
 
 The database file `inventory.db` is created automatically.
+
+## Project Objective
+
+The primary objective is to reduce manual inventory management efforts, improve record accuracy, and provide a convenient digital solution for handling everyday stock-related activities.
+
+Project Type: Academic / Web Development Project
