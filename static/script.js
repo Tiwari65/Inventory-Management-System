@@ -13,6 +13,7 @@ document.querySelectorAll(".nav[data-page]").forEach(btn => {
   btn.addEventListener("click", () => go(btn.dataset.page));
 });
 
+
 function go(page) {
   Object.values(pages).forEach(p => p.classList.remove("active"));
   pages[page].classList.add("active");
