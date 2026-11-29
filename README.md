@@ -73,6 +73,22 @@ The frontend communicates with the Flask backend.
 
 Flask processes user requests and performs the required operations.
 
+## API Functionality
+
+The backend provides REST-style JSON endpoints to perform inventory operations, including:
+
+Retrieving product information.
+
+Adding new inventory records.
+
+Updating existing product details.
+
+Removing products from the database.
+
+Modifying stock quantities.
+
+Fetching dashboard statistics.
+
 SQLite stores and retrieves product and inventory information.
 
 Updated information is displayed on the dashboard.
