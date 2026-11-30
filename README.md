@@ -53,8 +53,7 @@ python app.py
 ### 4. Open the application
 
 Go to:
-https://inventory-management-system-r6o8.onrender.com/
-
+https://tubular-concha-e9372e.netlify.app
 The database file `inventory.db` is created automatically.
 
 ## Project Objective
